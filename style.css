@@ -1,0 +1,839 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+:root {
+    --blue: #38d9ff;
+    --cyan: #00aaff;
+    --light: #b9f4ff;
+    --purple: #7c9cff;
+    --white: #effcff;
+}
+
+body {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    background: #031629;
+    color: var(--white);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* NỀN ĐẠI DƯƠNG */
+
+.ocean-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -5;
+    background:
+        radial-gradient(ellipse at 50% 0%, #087ba7 0%, transparent 45%),
+        linear-gradient(180deg, #075477, #032c4b 45%, #020e24);
+}
+
+.sun-rays {
+    position: fixed;
+    top: -30%;
+    left: 10%;
+    width: 80%;
+    height: 120%;
+    z-index: -4;
+    pointer-events: none;
+    background: repeating-conic-gradient(
+        from 0deg at 50% 0%,
+        transparent 0deg 8deg,
+        rgba(119,239,255,.055) 9deg 11deg,
+        transparent 12deg 20deg
+    );
+    filter: blur(18px);
+    animation: rays 15s ease-in-out infinite alternate;
+}
+
+@keyframes rays {
+    to {
+        transform: rotate(12deg) scale(1.2);
+        opacity: .5;
+    }
+}
+
+.ocean-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: -3;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse at 50% 100%,
+        rgba(0,183,255,.17), transparent 65%);
+}
+
+/* BONG BÓNG */
+
+#bubbles {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.bubble {
+    position: absolute;
+    bottom: -30px;
+    border: 1px solid rgba(173,244,255,.65);
+    border-radius: 50%;
+    background: rgba(255,255,255,.06);
+    box-shadow: inset 0 0 8px rgba(255,255,255,.25);
+    animation: bubbleUp linear infinite;
+}
+
+@keyframes bubbleUp {
+    0% {
+        transform: translateY(0) translateX(0) scale(.7);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: .7;
+    }
+
+    80% {
+        opacity: .5;
+    }
+
+    100% {
+        transform: translateY(-110vh) translateX(40px) scale(1.3);
+        opacity: 0;
+    }
+}
+
+/* MENU */
+
+.navbar {
+    width: min(1100px, 92%);
+    margin: 25px auto;
+    padding: 15px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(3,35,60,.65);
+    border: 1px solid rgba(116,231,255,.28);
+    border-radius: 20px;
+    backdrop-filter: blur(20px);
+    position: sticky;
+    top: 12px;
+    z-index: 100;
+    box-shadow: 0 8px 30px rgba(0,0,0,.2);
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 900;
+}
+
+.logo span {
+    color: var(--blue);
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: #d5f7ff;
+    text-decoration: none;
+    font-size: 12px;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--blue);
+    text-shadow: 0 0 15px var(--blue);
+}
+
+.ocean-status {
+    font-size: 10px;
+    color: #9ff4ff;
+    letter-spacing: 1px;
+}
+
+.ocean-status span {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: #32e6c4;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #32e6c4;
+}
+
+/* CONTAINER */
+
+.container {
+    width: min(850px, 92%);
+    margin: 65px auto;
+}
+
+.welcome {
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #9ef4ff;
+    margin-bottom: 25px;
+    animation: welcomeGlow 3s infinite alternate;
+}
+
+@keyframes welcomeGlow {
+    to {
+        text-shadow: 0 0 20px #38d9ff;
+    }
+}
+
+/* KHUNG CHÍNH */
+
+.card {
+    background: rgba(3,35,61,.83);
+    border: 1px solid rgba(116,231,255,.25);
+    border-radius: 28px;
+    overflow: hidden;
+    backdrop-filter: blur(25px);
+    box-shadow:
+        0 25px 100px rgba(0,0,0,.45),
+        0 0 35px rgba(0,190,255,.12);
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ẢNH BÌA */
+
+.cover {
+    height: 210px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background:
+        radial-gradient(circle at 20% 80%, #05a9d5, transparent 40%),
+        radial-gradient(circle at 85% 15%, #127fc2, transparent 40%),
+        linear-gradient(120deg, #023b5c, #087ea6, #042d61);
+}
+
+.cover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,.15),
+        transparent
+    );
+    animation: shine 5s infinite;
+}
+
+@keyframes shine {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(100%); }
+}
+
+.cover-text {
+    text-align: center;
+    z-index: 2;
+}
+
+.cover-text span {
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: #a5f3fc;
+}
+
+.cover-text h2 {
+    font-size: clamp(25px, 5vw, 38px);
+    letter-spacing: 5px;
+    margin: 8px 0;
+    text-shadow: 0 0 25px #38d9ff;
+}
+
+.cover-text p {
+    font-size: 11px;
+    color: #c9f8ff;
+}
+
+.cover-dolphin {
+    position: absolute;
+    right: 9%;
+    bottom: 12px;
+    font-size: 60px;
+    animation: dolphinJump 3s ease-in-out infinite;
+}
+
+@keyframes dolphinJump {
+    0%, 100% {
+        transform: translateY(0) rotate(-10deg);
+    }
+    50% {
+        transform: translateY(-18px) rotate(8deg);
+    }
+}
+
+/* HỒ SƠ */
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    padding: 0 40px;
+    margin-top: -65px;
+    position: relative;
+    z-index: 3;
+}
+
+.avatar-area {
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.avatar-ring {
+    width: 135px;
+    height: 135px;
+    padding: 5px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #00d9ff, #38aaff, #a5f3fc);
+    box-shadow: 0 0 30px rgba(0,217,255,.5);
+    animation: avatarGlow 3s infinite alternate;
+}
+
+@keyframes avatarGlow {
+    to {
+        box-shadow: 0 0 45px rgba(0,217,255,.8);
+    }
+}
+
+.avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #073653;
+}
+
+.avatar-fallback {
+    display: none;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: #075477;
+    justify-content: center;
+    align-items: center;
+    font-size: 35px;
+    font-weight: 900;
+}
+
+.avatar-button {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 9px 13px;
+    font-size: 10px;
+    background: rgba(0,190,255,.15);
+    border: 1px solid rgba(56,217,255,.5);
+    border-radius: 30px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.avatar-button:hover {
+    background: #087ea6;
+    transform: translateY(-4px);
+}
+
+.profile-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.verified {
+    color: var(--blue);
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+h1 {
+    font-size: clamp(19px, 4vw, 28px);
+    line-height: 1.6;
+}
+
+.gradient-text {
+    background: linear-gradient(90deg, #38d9ff, #a5f3fc, #60a5fa);
+    background-size: 200%;
+    color: transparent;
+    background-clip: text;
+    animation: textMove 4s infinite alternate;
+}
+
+@keyframes textMove {
+    to { background-position: 100%; }
+}
+
+.subtitle {
+    color: #a9d9e9;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.location {
+    color: #8dd8ed;
+    font-size: 11px;
+    margin-top: 12px;
+}
+
+.social-mini a {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background: #1877f2;
+    color: white;
+    font-size: 25px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: .4s;
+}
+
+.social-mini a:hover {
+    transform: rotate(360deg) scale(1.1);
+    box-shadow: 0 0 20px #1877f2;
+}
+
+/* ĐƯỜNG PHÂN CÁCH */
+
+.divider {
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #38d9ff,
+        #a5f3fc,
+        transparent
+    );
+    margin: 35px 40px;
+}
+
+/* NỘI DUNG */
+
+.content-section {
+    padding: 0 40px;
+    margin-bottom: 38px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.section-icon {
+    font-size: 28px;
+    width: 55px;
+    height: 55px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 16px;
+    background: rgba(0,190,255,.13);
+    border: 1px solid rgba(56,217,255,.25);
+    transition: .4s;
+}
+
+.section-icon:hover {
+    transform: rotate(15deg) scale(1.15);
+    box-shadow: 0 0 25px #00bfff;
+}
+
+.section-subtitle {
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--blue);
+}
+
+h2 {
+    font-size: 18px;
+    margin-top: 4px;
+}
+
+.info-box {
+    padding: 22px;
+    border-radius: 16px;
+    background: rgba(0,190,255,.055);
+    border: 1px solid rgba(116,231,255,.15);
+    line-height: 1.9;
+    font-size: 13px;
+    color: #d3f4ff;
+    transition: .3s;
+}
+
+.info-box:hover {
+    border-color: rgba(56,217,255,.5);
+    background: rgba(0,190,255,.1);
+    transform: translateY(-3px);
+}
+
+/* SỞ THÍCH */
+
+.hobby-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 13px;
+    margin-top: 20px;
+}
+
+.hobby {
+    text-align: center;
+    padding: 20px 8px;
+    border-radius: 17px;
+    background: rgba(0,160,220,.09);
+    border: 1px solid rgba(116,231,255,.17);
+    transition: .4s;
+}
+
+.hobby:hover {
+    transform: translateY(-9px);
+    background: rgba(0,190,255,.2);
+    box-shadow: 0 12px 30px rgba(0,190,255,.17);
+    border-color: #38d9ff;
+}
+
+.hobby span {
+    font-size: 30px;
+    display: block;
+    margin-bottom: 10px;
+    transition: .4s;
+}
+
+.hobby:hover span {
+    transform: scale(1.3) rotate(10deg);
+}
+
+.hobby h3 {
+    font-size: 11px;
+}
+
+.hobby p {
+    font-size: 9px;
+    color: #8dd8ed;
+    margin-top: 5px;
+}
+
+/* MỤC TIÊU */
+
+.goal-card {
+    display: flex;
+    gap: 18px;
+    padding: 24px;
+    border-radius: 18px;
+    background: linear-gradient(
+        120deg,
+        rgba(0,190,255,.15),
+        rgba(0,70,130,.15)
+    );
+    border: 1px solid rgba(56,217,255,.25);
+    transition: .4s;
+}
+
+.goal-card:hover {
+    box-shadow: 0 0 30px rgba(0,190,255,.2);
+    transform: translateY(-4px);
+}
+
+.goal-symbol {
+    font-size: 35px;
+}
+
+.goal-card h3 {
+    font-size: 15px;
+    color: #67e8f9;
+    margin-bottom: 10px;
+}
+
+.goal-card p {
+    color: #d3f4ff;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+/* THÔNG ĐIỆP */
+
+.quote {
+    text-align: center;
+    margin: 45px 40px;
+    padding: 25px;
+    border-radius: 20px;
+    background: rgba(0,190,255,.08);
+    border: 1px solid rgba(56,217,255,.18);
+}
+
+.quote span {
+    font-size: 25px;
+}
+
+.quote p {
+    font-size: 13px;
+    line-height: 1.9;
+    color: #b9f4ff;
+    margin: 10px 0;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 30px 20px;
+    background: rgba(0,15,35,.35);
+}
+
+.footer-logo {
+    font-size: 20px;
+    margin-bottom: 12px;
+    color: #8deaff;
+}
+
+footer p {
+    font-size: 12px;
+    color: #b9eaf7;
+}
+
+.footer-line {
+    width: 65%;
+    height: 1px;
+    margin: 20px auto;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #38d9ff,
+        transparent
+    );
+}
+
+footer small {
+    font-size: 9px;
+    color: #75abc0;
+    letter-spacing: 2px;
+}
+
+/* FACEBOOK */
+
+.bottom-social {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+}
+
+.facebook-float,
+.facebook-school {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 12px;
+    color: white;
+    background: rgba(24,119,242,.8);
+    border: 1px solid rgba(255,255,255,.2);
+    transition: .3s;
+}
+
+.facebook-school {
+    background: rgba(0,145,190,.8);
+}
+
+.facebook-float:hover,
+.facebook-school:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 25px rgba(0,190,255,.5);
+}
+
+.facebook-float span,
+.facebook-school span {
+    font-size: 19px;
+    font-weight: 900;
+}
+
+/* HIỆU ỨNG CÁ HEO THEO CHUỘT */
+
+.mouse-dolphin {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    z-index: 9999;
+    font-size: 42px;
+    pointer-events: none;
+    filter: drop-shadow(0 0 12px #38d9ff);
+    will-change: left, top, transform;
+}
+
+/* BONG BÓNG KHI CLICK */
+
+.click-bubble {
+    position: fixed;
+    color: #a5f3fc;
+    font-size: 22px;
+    pointer-events: none;
+    z-index: 99999;
+    animation: clickBubble 1s ease-out forwards;
+}
+
+@keyframes clickBubble {
+    to {
+        transform: translateY(-70px) scale(2);
+        opacity: 0;
+    }
+}
+
+/* HIỆN KHI CUỘN */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* NÚT LÊN ĐẦU TRANG */
+
+#backTop {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    width: 45px;
+    height: 45px;
+    border: 1px solid #38d9ff;
+    border-radius: 50%;
+    background: #075477;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(15px);
+    transition: .3s;
+    z-index: 200;
+}
+
+#backTop.visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+#backTop:hover {
+    background: #009ed0;
+    box-shadow: 0 0 20px #38d9ff;
+}
+
+/* ĐIỆN THOẠI */
+
+@media (max-width: 650px) {
+
+    .navbar {
+        padding: 13px;
+    }
+
+    .nav-links {
+        gap: 10px;
+    }
+
+    .nav-links a {
+        font-size: 9px;
+    }
+
+    .ocean-status {
+        display: none;
+    }
+
+    .container {
+        margin: 35px auto;
+    }
+
+    .cover {
+        height: 165px;
+    }
+
+    .profile {
+        flex-direction: column;
+        text-align: center;
+        padding: 0 20px;
+        margin-top: -60px;
+        gap: 15px;
+    }
+
+    .profile-info {
+        width: 100%;
+    }
+
+    .social-mini {
+        display: none;
+    }
+
+    .divider {
+        margin: 30px 20px;
+    }
+
+    .content-section {
+        padding: 0 20px;
+    }
+
+    .hobby-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .quote {
+        margin: 30px 20px;
+    }
+
+    .cover-dolphin {
+        right: 5%;
+        font-size: 40px;
+    }
+
+    .mouse-dolphin {
+        display: none;
+    }
+
+    .bottom-social {
+        gap: 10px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}

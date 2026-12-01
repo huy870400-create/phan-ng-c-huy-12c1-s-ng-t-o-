@@ -1,0 +1,421 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phan Ngọc Huy | Ocean World</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- NỀN ĐẠI DƯƠNG -->
+<div class="ocean-bg"></div>
+<div class="sun-rays"></div>
+<div class="ocean-overlay"></div>
+<div id="bubbles"></div>
+
+<!-- THANH MENU -->
+<nav class="navbar">
+    <div class="logo">🐬 OCEAN<span>.</span></div>
+
+    <div class="nav-links">
+        <a href="#home">Trang chủ</a>
+        <a href="#about">Giới thiệu</a>
+        <a href="#hobbies">Sở thích</a>
+        <a href="#goals">Mục tiêu</a>
+    </div>
+
+    <div class="ocean-status">
+        <span></span> UNDER THE SEA
+    </div>
+</nav>
+
+<main class="container" id="home">
+
+    <div class="welcome">
+        <span>🌊</span>
+        WELCOME TO MY OCEAN WORLD
+        <span>🐬</span>
+    </div>
+
+    <section class="card">
+
+        <!-- ẢNH BÌA -->
+        <div class="cover">
+            <div class="cover-text">
+                <span>WELCOME TO</span>
+                <h2>MY BLUE WORLD</h2>
+                <p>Explore the beauty of the ocean 🌊</p>
+            </div>
+
+            <div class="cover-dolphin">🐬</div>
+        </div>
+
+        <!-- THÔNG TIN CÁ NHÂN -->
+        <div class="profile">
+
+            <div class="avatar-area">
+
+                <div class="avatar-ring">
+                    <img
+                        class="avatar"
+                        id="avatar"
+                        src="anhcuatoi6.jpg"
+                        alt="Ảnh đại diện"
+                        onerror="this.style.display='none';document.getElementById('avatarFallback').style.display='flex';">
+
+                    <div class="avatar-fallback" id="avatarFallback">
+                        PH
+                    </div>
+                </div>
+
+                <label class="avatar-button" for="avatarInput">
+                    📷 Chọn ảnh đại diện
+                </label>
+
+                <input type="file" id="avatarInput" accept="image/*" hidden>
+
+            </div>
+
+            <div class="profile-info">
+
+                <div class="verified">🐬 OCEAN MEMBER</div>
+
+                <h1>
+                    Xin chào, mình là
+                    <span class="gradient-text" contenteditable="true">
+                        Phan Ngọc Huy
+                    </span>!
+                </h1>
+
+                <p class="subtitle">
+                    Một chút thông tin về mình 🌊
+                </p>
+
+                <div class="location">
+                    📍 THPT Nguyễn Huệ A
+                </div>
+
+            </div>
+
+            <div class="social-mini">
+                <a href="https://www.facebook.com/"
+                   target="_blank" rel="noopener noreferrer">f</a>
+            </div>
+
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- GIỚI THIỆU -->
+        <section class="content-section reveal" id="about">
+
+            <div class="section-heading">
+                <span class="section-icon">🐬</span>
+
+                <div>
+                    <span class="section-subtitle">ABOUT ME</span>
+                    <h2>🙋 Giới thiệu bản thân</h2>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <p contenteditable="true">
+                    Chào mọi người, mình tên là Phan Ngọc Huy,
+                    hiện đang là học sinh tại trường THPT Nguyễn Huệ A.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- SỞ THÍCH -->
+        <section class="content-section reveal" id="hobbies">
+
+            <div class="section-heading">
+                <span class="section-icon">🐠</span>
+
+                <div>
+                    <span class="section-subtitle">MY INTERESTS</span>
+                    <h2>🎮 Sở thích của mình</h2>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <p contenteditable="true">
+                    Lúc rảnh mình thích chơi game, ngủ và đi chơi
+                    để thư giãn và khám phá thêm nhiều điều mới.
+                </p>
+            </div>
+
+            <div class="hobby-grid">
+
+                <div class="hobby">
+                    <span>🎮</span>
+                    <h3>Chơi game</h3>
+                    <p>Giải trí</p>
+                </div>
+
+                <div class="hobby">
+                    <span>🎵</span>
+                    <h3>Nghe nhạc</h3>
+                    <p>Thư giãn</p>
+                </div>
+
+                <div class="hobby">
+                    <span>💻</span>
+                    <h3>Công nghệ</h3>
+                    <p>Khám phá</p>
+                </div>
+
+                <div class="hobby">
+                    <span>🤝</span>
+                    <h3>Bạn bè</h3>
+                    <p>Kết nối</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- MỤC TIÊU -->
+        <section class="content-section reveal" id="goals">
+
+            <div class="section-heading">
+                <span class="section-icon">⭐</span>
+
+                <div>
+                    <span class="section-subtitle">MY FUTURE</span>
+                    <h2>🌟 Mục tiêu tương lai</h2>
+                </div>
+            </div>
+
+            <div class="goal-card">
+                <div class="goal-symbol">🚀</div>
+
+                <div>
+                    <h3>Dream Big. Work Hard.</h3>
+
+                    <p contenteditable="true">
+                        Mình đặt mục tiêu theo đuổi lĩnh vực Cơ Khí Hóa
+                        và không ngừng trau dồi kỹ năng để trở thành
+                        một người làm việc chuyên nghiệp, có ích.
+                    </p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- THÔNG ĐIỆP -->
+        <div class="quote reveal">
+            <span>🌊</span>
+            <p>
+                Hãy luôn mạnh mẽ như đại dương và không ngừng
+                khám phá những chân trời mới!
+            </p>
+            <span>🐬</span>
+        </div>
+
+        <!-- FOOTER -->
+        <footer>
+            <div class="footer-logo">🐬 PHAN NGỌC HUY</div>
+
+            <p contenteditable="true">
+                ✨ Cảm ơn mọi người đã ghé xem trang giới thiệu của mình! ✨
+            </p>
+
+            <div class="footer-line"></div>
+
+            <small>© 2026 PHAN NGỌC HUY | OCEAN PERSONAL WEBSITE</small>
+        </footer>
+
+    </section>
+
+    <!-- FACEBOOK -->
+    <div class="bottom-social">
+
+        <a class="facebook-float"
+           href="https://www.facebook.com/share/1Fw2wAK6Eq/?mibextid=wwXIfr"
+           target="_blank" rel="noopener noreferrer">
+            <span>f</span> Facebook cá nhân
+        </a>
+
+        <a class="facebook-school"
+           href="https://www.facebook.com/truongnguyenhue.edu.vn"
+           target="_blank" rel="noopener noreferrer">
+            <span>f</span> Facebook trường
+        </a>
+
+    </div>
+
+</main>
+
+<button id="backTop">↑</button>
+
+<script>
+
+// CHỌN ẢNH ĐẠI DIỆN
+const avatarInput = document.getElementById("avatarInput");
+const avatar = document.getElementById("avatar");
+const fallback = document.getElementById("avatarFallback");
+
+let currentImageUrl = null;
+
+avatarInput.addEventListener("change", function() {
+
+    const file = this.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+        alert("Vui lòng chọn một file ảnh!");
+        return;
+    }
+
+    if (currentImageUrl) {
+        URL.revokeObjectURL(currentImageUrl);
+    }
+
+    currentImageUrl = URL.createObjectURL(file);
+
+    avatar.src = currentImageUrl;
+    avatar.style.display = "block";
+    fallback.style.display = "none";
+
+});
+
+// TẠO BONG BÓNG ĐẠI DƯƠNG
+const bubbleArea = document.getElementById("bubbles");
+
+for (let i = 0; i < 35; i++) {
+
+    const bubble = document.createElement("span");
+
+    bubble.className = "bubble";
+
+    const size = Math.random() * 16 + 5;
+
+    bubble.style.width = size + "px";
+    bubble.style.height = size + "px";
+    bubble.style.left = Math.random() * 100 + "%";
+
+    bubble.style.animationDuration =
+        (6 + Math.random() * 12) + "s";
+
+    bubble.style.animationDelay =
+        Math.random() * 10 + "s";
+
+    bubbleArea.appendChild(bubble);
+
+}
+
+// CÁ HEO BƠI THEO CHUỘT
+if (
+    window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+) {
+
+    const dolphin = document.createElement("div");
+
+    dolphin.className = "mouse-dolphin";
+    dolphin.textContent = "🐬";
+
+    document.body.appendChild(dolphin);
+
+    let mouseX = window.innerWidth / 2;
+    let mouseY = window.innerHeight / 2;
+
+    let dolphinX = mouseX;
+    let dolphinY = mouseY;
+
+    let lastX = mouseX;
+
+    document.addEventListener("mousemove", function(e) {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+    });
+
+    function swim() {
+
+        dolphinX += (mouseX - dolphinX) * 0.09;
+        dolphinY += (mouseY - dolphinY) * 0.09;
+
+        const direction = mouseX >= lastX ? 1 : -1;
+
+        dolphin.style.left = dolphinX + "px";
+        dolphin.style.top = dolphinY + "px";
+
+        dolphin.style.transform =
+            `translate(-50%, -50%) scaleX(${direction})`;
+
+        lastX = mouseX;
+
+        requestAnimationFrame(swim);
+    }
+
+    swim();
+
+}
+
+// HIỆU ỨNG BONG BÓNG KHI NHẤN CHUỘT
+document.addEventListener("click", function(e) {
+
+    if (e.target.closest("a, button, label")) return;
+
+    const bubble = document.createElement("div");
+
+    bubble.className = "click-bubble";
+    bubble.textContent = "○";
+
+    bubble.style.left = e.clientX + "px";
+    bubble.style.top = e.clientY + "px";
+
+    document.body.appendChild(bubble);
+
+    setTimeout(() => bubble.remove(), 1000);
+
+});
+
+// HIỆN NỘI DUNG KHI CUỘN
+const observer = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+        }
+
+    });
+
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(el => {
+    observer.observe(el);
+});
+
+// NÚT LÊN ĐẦU TRANG
+const backTop = document.getElementById("backTop");
+
+window.addEventListener("scroll", () => {
+
+    backTop.classList.toggle(
+        "visible",
+        window.scrollY > 300
+    );
+
+});
+
+backTop.addEventListener("click", () => {
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+});
+
+</script>
+
+</body>
+</html>
